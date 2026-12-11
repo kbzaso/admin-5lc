@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.60] - 2026-12-11
+
+### Add
+
+- Add net ticket total to the sales summary card
+
 ## [0.0.59] - 2026-10-27
 
 ### Fix
@@ -477,7 +483,8 @@ feat: add event cancellation handling and refund management
 
 - ticketType to the list
 
-[unreleased]: https://github.com/kbzaso/5lc-sveltkit-sanity/compare/0.0.59...HEAD
+[unreleased]: https://github.com/kbzaso/5lc-sveltkit-sanity/compare/0.0.60...HEAD
+[0.0.60]: https://github.com/kbzaso/5lc-sveltkit-sanity/compare/v0.0.59...v0.0.60
 [0.0.59]: https://github.com/kbzaso/5lc-sveltkit-sanity/compare/v0.0.58...v0.0.59
 [0.0.58]: https://github.com/kbzaso/5lc-sveltkit-sanity/compare/v0.0.57...v0.0.58
 [0.0.57]: https://github.com/kbzaso/5lc-sveltkit-sanity/compare/v0.0.56...v0.0.57

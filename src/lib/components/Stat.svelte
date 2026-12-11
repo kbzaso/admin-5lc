@@ -77,6 +77,14 @@
 		$page.data.sell_type !== 'ubication'
 			? Object.entries(buysSumObject).map(([key, v]) => [traductions[key], v.amount] as const)
 			: Object.entries(ubicationSumObject).map(([key, v]) => [key, v.amount] as const);
+
+	// Net tickets: every sale category (tiers/zones + Sistema) minus the
+	// tickets that went back out as Reembolso or Cambio.
+	const DEDUCTED = ['Reembolso', 'Cambio'];
+	$: summaryTotal = summary.reduce(
+		(total, [label, amount]) => (DEDUCTED.includes(label) ? total - amount : total + amount),
+		0
+	);
 </script>
 
 <section class="w-full">
@@ -128,6 +136,10 @@
 							<dd class="text-base font-bold">{amount}</dd>
 						</div>
 					{/each}
+					<div class="mt-1 flex justify-between border-t border-base-content/20 pt-1">
+						<dt class="text-sm font-semibold">Total</dt>
+						<dd class="text-base font-bold">{summaryTotal}</dd>
+					</div>
 				</dl>
 			</Card.Content>
 		</Card.Root>

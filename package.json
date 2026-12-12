@@ -1,6 +1,6 @@
 {
 	"name": "admin-5luchas",
-	"version": "0.0.60",
+	"version": "0.0.61",
 	"private": true,
 	"scripts": {
 		"dev": "vite dev --host",

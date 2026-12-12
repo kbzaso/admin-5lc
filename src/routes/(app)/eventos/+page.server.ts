@@ -1,6 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { client } from '$lib/server/prisma';
 import { redirect } from '@sveltejs/kit';
+import { buildPeriod } from '$lib/server/reports/period';
 
 // export const config = {
 // 	isr: {
@@ -12,10 +13,19 @@ export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.session?.userId) throw redirect(302, '/login');
 
 	if (locals.session.user?.publicMetadata?.validator) {
+		// Validators scan tickets while the event is running, i.e. after its
+		// start time. Keep an event eligible for the whole local (Chile) day, and
+		// for at least 12h after it starts so late shows that run past midnight
+		// don't disappear mid-door.
+		const now = new Date();
+		const startOfToday = buildPeriod('daily', now).start;
+		const twelveHoursAgo = new Date(now.getTime() - 12 * 60 * 60 * 1000);
+		const cutoff = startOfToday < twelveHoursAgo ? startOfToday : twelveHoursAgo;
+
 		const nextEvent = await client.product.findFirst({
 			where: {
 				date: {
-					gt: new Date()
+					gte: cutoff
 				}
 			},
 			orderBy: {
